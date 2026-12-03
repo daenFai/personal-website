@@ -1,0 +1,24 @@
+%% Use-case diagram (Mermaid flowchart notation)
+flowchart LR
+    V([Visitor])
+    A([Author])
+    subgraph Site["Personal website (KK / RU / EN)"]
+        UC1((Choose language))
+        UC2((Switch language on any page))
+        UC3((Read profile sections))
+        UC4((Open GitHub / LinkedIn))
+        UC5((Send contact message))
+        UC6((Validate input))
+        UC7((Read privacy statement))
+        UC8((Read messages in DB))
+        UC9((Deploy release))
+    end
+    V --- UC1
+    V --- UC2
+    V --- UC3
+    V --- UC4
+    V --- UC5
+    V --- UC7
+    UC5 -. include .-> UC6
+    A --- UC8
+    A --- UC9

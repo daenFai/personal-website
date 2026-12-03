@@ -1,0 +1,24 @@
+flowchart TB
+    subgraph Client["Browser"]
+        CH["index.html<br/>language chooser"]
+        PG["kk/ ru/ en/ index.html<br/>content pages"]
+        CSS["assets/css/style.css"]
+        JS["assets/js/main.js<br/>menu · lang switch · reveal · form"]
+        LS[("localStorage<br/>lang")]
+    end
+    subgraph Server["InfinityFree (Apache + PHP)"]
+        HT[".htaccess<br/>HTTPS · headers · 404"]
+        PHP["contact.php"]
+        CFG["config.php (not in Git)"]
+        DB[("MySQL<br/>messages")]
+        E404["404.html"]
+    end
+    CH --> CSS
+    PG --> CSS
+    CH --> JS
+    PG --> JS
+    JS --> LS
+    JS -- "fetch POST" --> PHP
+    PHP --> CFG
+    PHP --> DB
+    HT --> E404

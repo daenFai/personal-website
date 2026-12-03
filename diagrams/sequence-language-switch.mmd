@@ -1,0 +1,14 @@
+sequenceDiagram
+    actor U as Visitor
+    participant P as /en/index.html
+    participant JS as main.js
+    participant LS as localStorage
+    participant S as InfinityFree server
+    U->>P: scrolls to #education
+    U->>JS: clicks "РУ" in language switcher
+    JS->>JS: read location.hash ("#education")
+    JS->>LS: setItem("lang", "ru")
+    JS->>S: GET /ru/#education
+    S-->>U: /ru/index.html (lang="ru", UTF-8)
+    U->>U: browser scrolls to #education
+    Note over U,S: Next visit to "/": chooser reads LS and redirects to /ru/

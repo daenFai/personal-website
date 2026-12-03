@@ -1,0 +1,22 @@
+sequenceDiagram
+    actor U as Visitor
+    participant F as Contact form (main.js)
+    participant C as contact.php
+    participant DB as MySQL
+    U->>F: fills name, e-mail, message, presses Send
+    F->>F: client-side validation
+    alt invalid
+        F-->>U: localized error next to field
+    else valid
+        F->>C: POST (fetch, form data + honeypot + lang)
+        C->>C: server-side validation, honeypot, rate limit
+        alt rejected
+            C-->>F: 400/429 JSON {ok:false, code}
+            F-->>U: localized error + alternative links
+        else accepted
+            C->>DB: INSERT (PDO prepared statement)
+            DB-->>C: ok
+            C-->>F: 200 JSON {ok:true}
+            F-->>U: localized success message
+        end
+    end
