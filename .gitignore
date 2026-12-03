@@ -8,3 +8,7 @@ Thumbs.db
 .vscode/
 .idea/
 *.log
+
+# Bolt.new environment files (auto-committed by Bolt on import)
+.bolt/
+package-lock.json
