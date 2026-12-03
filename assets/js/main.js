@@ -64,6 +64,9 @@
     const setOpen = (open) => {
       burger.setAttribute('aria-expanded', String(open));
       nav.classList.toggle('is-open', open);
+      /* review #6: screen readers should hear "Close menu" when the menu is open */
+      const label = open ? burger.dataset.labelClose : burger.dataset.labelOpen;
+      if (label) burger.setAttribute('aria-label', label);
     };
     const isOpen = () => burger.getAttribute('aria-expanded') === 'true';
 
@@ -258,6 +261,11 @@
         if (response.ok && result && result.ok) {
           setStatus(t.success, 'success');
           form.reset();
+        } else if (response.status === 400 && result && result.code === 'validation' && Array.isArray(result.fields)) {
+          /* review #8: show the server's per-field errors next to the fields */
+          const serverMessages = { name: t.name, email: t.emailInvalid, message: t.messageLength };
+          result.fields.forEach((key) => setError(key, serverMessages[key]));
+          setStatus(t.fail, 'error');
         } else if (response.status === 429) {
           setStatus(t.tooMany, 'error');
         } else {

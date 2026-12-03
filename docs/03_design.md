@@ -145,6 +145,10 @@ Sticky header with anchor links to sections; smooth scrolling; active link highl
 - Pros: author's e-mail stays hidden; demonstrates input validation and secret handling.
 - Cons: author must check messages in phpMyAdmin; adds server code that must be secured.
 
+### Known limitations of the contact form (from agentic review #3)
+- The rate limit is COUNT-then-INSERT, not atomic: several parallel requests can exceed 3 messages / 10 min. Accepted — the aim is to slow spam on a personal site, not to enforce an exact quota; a transaction with row locks would add complexity without real benefit.
+- If the host's proxy hides the real visitor IP in `REMOTE_ADDR`, all visitors share one hash and the limit becomes global. To be checked on InfinityFree after deployment (record result in the test report).
+
 ## 5. Reuse and licences
 | Reused item | Licence | Where |
 |---|---|---|

@@ -29,8 +29,8 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
 /* 2. Same-origin check (basic CSRF mitigation): if the browser sends Origin, it must be our host */
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
 if ($origin !== '') {
-    $originHost = parse_url($origin, PHP_URL_HOST);
-    $ourHost = explode(':', $_SERVER['HTTP_HOST'] ?? '')[0];
+    $originHost = strtolower((string)parse_url($origin, PHP_URL_HOST));
+    $ourHost = strtolower(explode(':', $_SERVER['HTTP_HOST'] ?? '')[0]);
     if ($originHost !== $ourHost) {
         respond(403, ['ok' => false, 'code' => 'forbidden_origin']);
     }
@@ -85,7 +85,10 @@ try {
     );
 
     /* 6. Rate limit: max 3 messages per 10 minutes from the same (hashed) IP.
-          The raw IP is never stored — only a salted SHA-256 hash (privacy). */
+          The raw IP is never stored — only a salted SHA-256 hash (privacy).
+          Known limitation (review #3): COUNT-then-INSERT is not atomic, so parallel
+          requests can slightly exceed the cap; acceptable for a personal site where the
+          goal is to slow spam, not to enforce an exact quota. Documented in docs/03_design.md. */
     $ipHash = hash('sha256', ($_SERVER['REMOTE_ADDR'] ?? '') . $config['ip_salt']);
     $stmt = $pdo->prepare(
         'SELECT COUNT(*) FROM messages WHERE ip_hash = ? AND created_at > (NOW() - INTERVAL 10 MINUTE)'

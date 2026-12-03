@@ -1,0 +1,7 @@
+/* Loaded only inside <noscript> (review #1): without JavaScript the scroll-reveal
+   observer never runs, so reveal elements must be visible from the start.
+   A separate file is used because the CSP (style-src 'self') forbids inline styles. */
+.reveal {
+  opacity: 1;
+  transform: none;
+}

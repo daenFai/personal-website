@@ -14,7 +14,8 @@
   --color-error: #B4232A;
   --color-success: #15803D;
 
-  --gradient-hero: linear-gradient(120deg, #0B1B3F 0%, #1E5EFF 50%, #38BDF8 100%);
+  /* review #2: last stop darkened from #38BDF8 (2.1:1 with white) to #0369A1 (5.9:1) */
+  --gradient-hero: linear-gradient(120deg, #0B1B3F 0%, #1E5EFF 50%, #0369A1 100%);
 
   --space-1: 8px;
   --space-2: 16px;
@@ -112,7 +113,7 @@ button {
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-accent);
+  outline: 3px solid var(--color-primary); /* review #7: cyan was 2.1:1 on white */
   outline-offset: 2px;
 }
 

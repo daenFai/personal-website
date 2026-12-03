@@ -32,6 +32,8 @@ prompts/, ai-evidence/  AI workflow records
 - CSS: custom properties for colours/spacing; class names in kebab-case, BEM-like (`card`, `card__title`, `card--highlight`).
 - JS: ES6, `const`/`let`, no globals except one module-pattern IIFE; feature-detect IntersectionObserver.
 - PHP: PDO prepared statements only, `htmlspecialchars` on output, return JSON, never echo raw errors.
+- The honeypot field label "Website" is intentionally the same (English) on all three pages: it is hidden from people (`aria-hidden`, off-screen) and only bots see it (review #11).
+- Bump the `?v=N` query on `style.css` / `main.js` in all five HTML files whenever CSS or JS changes (cache busting, review #13).
 - Never commit secrets. Never add facts about the author that are not in `docs/02_content_privacy.md`.
 - Commit messages: `type: short description` (`feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`).
 
