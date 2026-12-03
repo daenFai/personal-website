@@ -16,7 +16,7 @@ All FR-01…FR-13 implemented, three language pages structurally identical, `con
 | 2 | White hero text over cyan `#38BDF8` gradient stop ≈ 2.1:1 | Medium | **Confirmed**: computed 2.14:1. Agent's proposed colour `#0284C7` computed **4.10:1 — still fails 4.5:1** | **Corrected** — used `#0369A1` (5.93:1) instead of the agent's colour | `style.css` `--gradient-hero` |
 | 3 | Rate limit COUNT-then-INSERT is not atomic; `REMOTE_ADDR` may be a shared proxy IP | Medium | Race is real but impact is a few extra messages; proxy IP cannot be checked locally | **Partly accepted** — no transaction (over-engineering for spam slowing); limitation documented, proxy behaviour to be tested on InfinityFree | comment in `contact.php`; `docs/03_design.md` "Known limitations" |
 | 4 | No HSTS header | Low | Confirmed | **Accepted, deferred** — add only after HTTPS is confirmed on the live subdomain (HSTS is hard to undo), as the agent itself advised | after deployment |
-| 5 | `package-lock.json` still in repo, contradicts D-07 | Low | **False positive**: `git ls-files` → not tracked; file is absent from the repository. Bolt's own WebContainer generated it when it ran npm after import | **Rejected** | none |
+| 5 | `package-lock.json` still in repo, contradicts D-07 | Low | Our code did not contain it (`git ls-files` before import → not tracked). Investigation showed that **Bolt itself auto-committed** `package-lock.json`, `.bolt/memory.md` and bolt.new `og:image` tags to GitHub on import (commits `3eeeaf1`, `00495cf`, `d8ee5cc`), i.e. the agent reported a defect it had introduced | **Rejected** as a code finding; the agent's side effect was removed in merge `b73a718` and both paths added to `.gitignore` | merge `b73a718` |
 | 6 | Burger `aria-label` always "Open menu" | Low | Confirmed | **Accepted** | `data-label-open/close` + `main.js`; re-test: label «Закрыть меню» when open |
 | 7 | Default focus outline cyan ≈ 2.1:1 on white | Low | Confirmed: 2.14:1 vs primary 5.12:1 | **Accepted** | `:focus-visible` uses `--color-primary` |
 | 8 | Server per-field validation codes ignored by client | Low | Confirmed | **Accepted** | `main.js` maps `fields[]` to localized errors |
@@ -31,6 +31,9 @@ All FR-01…FR-13 implemented, three language pages structurally identical, `con
 
 ## Effect on tests
 `tests/e2e_test.py`: 16/17 pass locally before and after (TC-16 needs Apache). Additional manual checks: no-JS opacity 0 → 1; burger label toggles; contrast ratios recomputed.
+
+## Incident: the agent changed the repository without being asked
+Although the prompt said "do not modify any files", importing the repo into Bolt created three commits on GitHub that re-introduced fixed defects D-06 (third-party og:image meta) and D-07 (Vite/Bolt leftovers). This was detected when `git push` was rejected (`fetch first`), inspected with `git log main..origin/main` and `git diff --stat`, and resolved by a merge that kept our version of `index.html` and deleted the files. Lesson: an agent with write access to the repository is a risk even in a "read-only" task — give it the least privilege needed (read-only access or a fork) and review the remote history after every agent session.
 
 ## What this taught me about the agent
 - It found real accessibility problems I missed (no-JS state, contrast), which shows the value of a second reviewer.

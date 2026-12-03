@@ -2,7 +2,7 @@
 
 Trilingual personal website built for KBTU Software Engineering TSIS #01 through a documented vibe-coding workflow (Bolt.new + Claude), hosted on InfinityFree.
 
-- **Live site:** https://_(your-subdomain)_.freedev.app _(fill after deployment)_
+- **Live site:** https://aibyn.infinityfree.io/
 - **Stack:** HTML5, CSS3, vanilla JavaScript, PHP 8 + MySQL (contact form). No frameworks, no build step.
 
 ## Run locally
@@ -16,7 +16,7 @@ Open http://localhost:8000/
 ## Deploy (InfinityFree)
 1. Create a hosting account + free subdomain, enable free SSL.
 2. Upload site files into `htdocs/` (File Manager or FTP).
-3. Create a MySQL database, run `docs/schema.sql`, copy `config.example.php` → `config.php` on the server and fill in credentials.
+3. Create a MySQL database, run `docs/schema.sql` in phpMyAdmin, copy `config.example.php` → `config.php` on the server and fill in credentials.
 4. Open the HTTPS URL and run the deployed-site tests from `docs/`.
 
 ## Documentation

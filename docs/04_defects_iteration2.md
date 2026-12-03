@@ -27,5 +27,5 @@
 
 ## Open items (to verify on the deployed site)
 - TC-16 (custom 404) can only pass on Apache — fails on `php -S` locally (returns 200). Verify after deploy.
-- `hreflang` links are relative; switch to absolute URLs once the subdomain is known.
+- ~~`hreflang` links are relative~~ → absolute `https://aibyn.infinityfree.io/…` + canonical added after the subdomain was created.
 - Contact form DB insert and rate limit — verify on InfinityFree MySQL.
