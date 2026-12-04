@@ -26,6 +26,8 @@ prompts/, ai-evidence/  AI workflow records
 - HTML validation: https://validator.w3.org/ ; accessibility: Lighthouse in Chrome DevTools, WAVE.
 - Deploy: upload repo contents (except `docs/`, `diagrams/`, `prompts/`, `ai-evidence/`, `.git/`) into `htdocs/` via InfinityFree File Manager or FTP; create `config.php` on the server only.
 
+- Contact-form troubleshooting on the host: upload `tools/diag.php` to `htdocs/`, open it once, **delete it immediately** (it shows which step fails: config, DB connection, table).
+
 ## Conventions
 - No frameworks, no build step, no CDNs, no inline JS, no external fonts.
 - **Any change to one language page must be applied to all three** (`kk`, `ru`, `en`). Section IDs: `home, education, subjects, projects, activities, interests, plans, contact`.

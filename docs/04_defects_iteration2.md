@@ -30,6 +30,7 @@
 | ID | Severity | Defect | Evidence | Fix | Linked |
 |---|---|---|---|---|---|
 | D-12 | High | Contact form returned `500` with an **empty body** on the live site. Root cause: `config.php` created in macOS TextEdit contained typographic quotes (‘ ’), a PHP parse error inside `require`, which killed the script before any JSON was sent. Reproduced locally (same headers, `Content-Length: 0`). | DevTools Network screenshot; local reproduction | Config recreated as plain text; `contact.php` now wraps `require` in `try/catch (Throwable)` and checks `is_array($config)` → always answers JSON `server_error` | FR-10, AC-10 |
+| D-14 | High | After D-12 the form still answered `{"ok":false,"code":"server_error"}`. A temporary diagnostic script (`tools/diag.php`, prints each step, never the password) showed `SQLSTATE[HY000] [1044] Access denied … to database 'if0_43606317_XXX'`: the `db_name` still contained the template placeholder `XXX` (the panel shows the same pattern), and the database had not been created yet. | diag.php output screenshot | Database created in the panel, table created from `schema.sql`, real name put in `config.php`; `diag.php` deleted from the server immediately after use | FR-10, AC-10 |
 | D-13 | Low | macOS `.DS_Store` files were uploaded to `htdocs` with the site files (they reveal file names). | FileZilla listing | Deleted from server; `.htaccess` now denies `.DS_Store`; already in `.gitignore` | NFR-05 |
 
 ## Open items (to verify on the deployed site)
