@@ -71,7 +71,19 @@ if (!is_file($configFile)) {
     error_log('contact.php: config.php is missing');
     respond(500, ['ok' => false, 'code' => 'server_error']);
 }
-$config = require $configFile;
+/* D-12 (found on deploy): a syntax error in config.php (e.g. "smart quotes" inserted by
+   a text editor) used to kill the script with an empty 500 response. ParseError is
+   catchable since PHP 7, so fail gracefully with JSON instead. */
+try {
+    $config = require $configFile;
+} catch (Throwable $e) {
+    error_log('contact.php: cannot load config.php: ' . $e->getMessage());
+    respond(500, ['ok' => false, 'code' => 'server_error']);
+}
+if (!is_array($config)) {
+    error_log('contact.php: config.php must return an array');
+    respond(500, ['ok' => false, 'code' => 'server_error']);
+}
 
 try {
     $pdo = new PDO(

@@ -25,6 +25,13 @@
 | D-10 | Low | JS written in ES5 style (`var`, `Array.prototype.forEach.call`) contrary to AGENTS.md conventions. | `main.js` | Refactored to ES6 (`d8d6242`) | NFR-07 |
 | D-11 | High | No backend and no server config: form could never succeed, no HTTPS redirect, no custom 404, no security headers. (Expected — backend was intentionally left for iteration 2.) | — | `contact.php`, `schema.sql`, `config.example.php`, `.htaccess` (`1e60b09`) | FR-10, FR-12, NFR-05 |
 
+## Defects found during deployment (2026-12-04/05)
+
+| ID | Severity | Defect | Evidence | Fix | Linked |
+|---|---|---|---|---|---|
+| D-12 | High | Contact form returned `500` with an **empty body** on the live site. Root cause: `config.php` created in macOS TextEdit contained typographic quotes (‘ ’), a PHP parse error inside `require`, which killed the script before any JSON was sent. Reproduced locally (same headers, `Content-Length: 0`). | DevTools Network screenshot; local reproduction | Config recreated as plain text; `contact.php` now wraps `require` in `try/catch (Throwable)` and checks `is_array($config)` → always answers JSON `server_error` | FR-10, AC-10 |
+| D-13 | Low | macOS `.DS_Store` files were uploaded to `htdocs` with the site files (they reveal file names). | FileZilla listing | Deleted from server; `.htaccess` now denies `.DS_Store`; already in `.gitignore` | NFR-05 |
+
 ## Open items (to verify on the deployed site)
 - TC-16 (custom 404) can only pass on Apache — fails on `php -S` locally (returns 200). Verify after deploy.
 - ~~`hreflang` links are relative~~ → absolute `https://aibyn.infinityfree.io/…` + canonical added after the subdomain was created.

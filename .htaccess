@@ -18,7 +18,7 @@ ErrorDocument 404 /404.html
 <FilesMatch "^(config\.php|config\.example\.php)$">
   Require all denied
 </FilesMatch>
-<FilesMatch "\.(md|sql|mmd|log)$">
+<FilesMatch "(\.(md|sql|mmd|log)|^\.DS_Store)$">
   Require all denied
 </FilesMatch>
 
