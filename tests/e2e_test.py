@@ -25,9 +25,18 @@ def check(test_id, ac, title, ok, detail=""):
 
 with sync_playwright() as p:
     browser = p.chromium.launch(executable_path=CHROME) if CHROME else p.chromium.launch()
+    # One shared context behaves like one real visitor. A fresh context per test would hit
+    # InfinityFree's first-visit bot check (JS cookie + redirect) on every page, which drops
+    # the #hash and is not what a real user experiences.
+    ctx = browser.new_context()
+
+    def new_page(width=1280, height=800):
+        page = ctx.new_page()
+        page.set_viewport_size({"width": width, "height": height})
+        return page
 
     # TC-01 chooser shows three languages (AC-01)
-    pg = browser.new_page()
+    pg = new_page()
     pg.goto(f"{BASE}/")
     labels = pg.locator(".chooser__btn").all_inner_texts()
     check("TC-01", "AC-01", "Chooser shows Қазақша/Русский/English",
@@ -45,9 +54,10 @@ with sync_playwright() as p:
     pg.close()
 
     # TC-03 language switch keeps section (AC-03)
-    pg = browser.new_page(viewport={"width": 1280, "height": 800})
-    pg.goto(f"{BASE}/en/#education")
-    pg.wait_for_timeout(300)
+    pg = new_page(1280, 800)
+    pg.goto(f"{BASE}/en/")
+    pg.click(".site-nav__link[href='#education']")
+    pg.wait_for_timeout(500)
     pg.click(".lang-switch__link[data-lang='ru']")
     pg.wait_for_load_state()
     check("TC-03", "AC-03", "/en/#education -> RU keeps #education", pg.url.endswith("/ru/#education"), pg.url)
@@ -105,12 +115,14 @@ with sync_playwright() as p:
     check("TC-09", "AC-09", "Invalid e-mail shows Russian error", pg.inner_text("#email-error") == "Некорректный e-mail адрес.")
 
     # TC-10 valid submit -> server answer shown as localized status (AC-10)
+    # NOTE: on the live site this stores one real test message (counts toward the 3 / 10 min limit)
     pg.goto(f"{BASE}/en/#contact")
     pg.fill("#contact-name", "Automated test")
     pg.fill("#contact-email", "test@example.com")
     pg.fill("#contact-message", "Automated end-to-end test message.")
     pg.click(".js-contact-form button[type=submit]")
-    pg.wait_for_function("document.querySelector('.form__status').classList.contains('is-success') || document.querySelector('.form__status').classList.contains('is-error')")
+    # wait_for_function("...") would need eval(), which our CSP (script-src 'self') blocks
+    pg.locator(".form__status.is-success, .form__status.is-error").wait_for(timeout=20000)
     status = pg.inner_text(".form__status")
     check("TC-10", "AC-10", "Valid submit shows localized success or graceful error", bool(status), status)
 
@@ -123,7 +135,7 @@ with sync_playwright() as p:
     pg.close()
 
     # TC-12 mobile: no horizontal scroll, burger works (AC-12, AC-13)
-    pg = browser.new_page(viewport={"width": 375, "height": 740})
+    pg = new_page(375, 740)
     ok = True
     for w in [320, 375]:
         pg.set_viewport_size({"width": w, "height": 740})
@@ -142,7 +154,7 @@ with sync_playwright() as p:
     pg.close()
 
     # TC-14 skip link first focusable + focus visible (AC-14)
-    pg = browser.new_page(viewport={"width": 1280, "height": 800})
+    pg = new_page(1280, 800)
     pg.goto(f"{BASE}/en/")
     pg.keyboard.press("Tab")
     focused = pg.evaluate("document.activeElement.className")
@@ -152,17 +164,17 @@ with sync_playwright() as p:
     pg.close()
 
     # TC-15 reduced motion disables animations (AC-15)
-    ctx = browser.new_context(reduced_motion="reduce")
-    pg = ctx.new_page()
+    rm_ctx = browser.new_context(reduced_motion="reduce")
+    pg = rm_ctx.new_page()
     pg.goto(f"{BASE}/en/")
     anim = pg.evaluate("getComputedStyle(document.querySelector('.hero')).animationName")
     reveal_opacity = pg.evaluate("getComputedStyle(document.querySelector('.reveal')).opacity")
     check("TC-15", "AC-15", "Reduced motion: hero animation none, reveal visible",
           anim == "none" and reveal_opacity == "1", f"{anim}, opacity {reveal_opacity}")
-    ctx.close()
+    rm_ctx.close()
 
     # TC-16 unknown URL -> custom 404 (AC-16) — needs Apache (.htaccess), i.e. deployed site
-    pg = browser.new_page()
+    pg = new_page()
     resp = pg.goto(f"{BASE}/this-page-does-not-exist")
     has_links = pg.locator("a[href='/kk/']").count() and pg.locator("a[href='/en/']").count()
     check("TC-16", "AC-16", "404 status with custom trilingual page",
@@ -170,7 +182,7 @@ with sync_playwright() as p:
     pg.close()
 
     # TC-17 no third-party requests (NFR-04)
-    pg = browser.new_page()
+    pg = new_page()
     hosts = set()
     pg.on("request", lambda r: hosts.add(r.url.split("/")[2]))
     pg.goto(f"{BASE}/en/")
