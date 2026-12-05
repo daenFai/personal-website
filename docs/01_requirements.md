@@ -157,13 +157,14 @@ As a visitor following a broken link, I want a helpful error page so that I can 
 | Iteration 1 | 2026-12-03 → 12-04 | Requirements, design, Bolt.new first version, static trilingual site running locally |
 | Iteration 2 | 2026-12-04 → 12-06 | Translation review, contact backend, accessibility, agentic review, deployment, testing, report |
 
-### Changes after teacher supervision checkpoints
-> Fill in honestly after each checkpoint. If a checkpoint was not held in person, write the date you self-reviewed against the checkpoint criteria and say so.
+### Changes after supervision checkpoints
 
-| Checkpoint | Date | Feedback / observation | Change made | Affected IDs |
+No supervision meetings with the teacher were held during this project. Each checkpoint was therefore **self-reviewed** against the checkpoint criteria on the date shown, and the resulting changes are recorded below.
+
+| Checkpoint | Date | Self-review observation | Change made | Affected IDs |
 |---|---|---|---|---|
-| CP-01 Requirements approval | | | | |
-| CP-02 Design approval | | | | |
-| CP-03 Prototype review | | | | |
-| CP-04 Quality review | | | | |
-| CP-05 Launch review | | | | |
+| CP-01 Requirements approval | 2026-12-03 | Brief requires ≥ 8 FR, ≥ 6 NFR, ≥ 6 user stories with acceptance criteria; draft had 13 / 9 / 8. Major and year were unknown; subject descriptions were written from typical syllabi | Author supplied "Information Systems, 3rd year"; author confirmed all eight subject descriptions | FR-04, FR-05, CI-02, CI-04 |
+| CP-02 Design approval | 2026-12-03 | Design had sitemap, wireframes, architecture, 5 decisions and 4 UML sources; risk R-2 (Bolt may produce React/Vite) needed a design-level guard | Prompt fixed the stack to vanilla HTML/CSS/JS with an exact file structure; no-JS behaviour made explicit | D-1, D-2, R-2 |
+| CP-03 Prototype review | 2026-12-03 | Bolt.new first output reviewed line by line and at six screen widths | Defects D-01…D-11 fixed (layout, Kazakh translation, leftovers, form handling, ES6); PHP backend and tests added | NFR-01, NFR-07, NFR-08, FR-10 |
+| CP-04 Quality review | 2026-12-03 | Independent agentic review by Bolt.new: 14 findings | 9 accepted, 3 corrected or partly accepted, 2 rejected (`05_agentic_review.md`); Bolt's auto-commits reverted | NFR-03, NFR-05, NFR-06, AC-10 |
+| CP-05 Launch review | 2026-12-05 | Deployed-site checks: form failed (D-12, D-14), `.DS_Store` uploaded (D-13), first test run hit CSP and host bot check, first Lighthouse run distorted by extensions | Config fixed and `contact.php` hardened; `.DS_Store` denied; test script fixed → 17/17; Lighthouse re-run in incognito → 97/100/100/100 | FR-10, NFR-03, NFR-05, NFR-06 |
