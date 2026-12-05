@@ -68,10 +68,16 @@ Result legend: **PASS** · **FAIL** · **FIXED** (failed, defect logged, fixed, 
 | AC-15 | NFR-03 | Reduced motion | `@media (prefers-reduced-motion)` | TC-15 | {{TC-15}} |
 | AC-16 | FR-12 | Custom 404 | `404.html`, `.htaccess` ErrorDocument | TC-16 | {{TC-16}} |
 
-## 3. Defects found by testing
+## 3. Test-script defects found on the live site
+The first run against https://aibyn.infinityfree.io stopped at TC-10 and failed TC-03. Both were defects of the **test script**, not of the site:
+- TC-10 used `wait_for_function("…")`, which needs `eval()`; our CSP (`script-src 'self'`) blocked it — evidence that the CSP is active. Replaced with a CSS-selector wait.
+- TC-03 opened every test in a fresh browser context, so each page hit InfinityFree's first-visit bot check (JS cookie + redirect), which drops `#education`. The suite now uses one shared context (one realistic visitor) and reaches the section by clicking the nav link.
+After the fix: **17/17 automated checks passed on the deployed site** (2026-12-05).
+
+## 4. Defects found by testing
 See `04_defects_iteration2.md`: D-01…D-11 (review of first output), D-12 (empty 500 on live form, found by MT-03), D-13 (`.DS_Store` uploaded), and agentic-review fixes in `05_agentic_review.md`.
 
-## 4. Security and dependability review
+## 5. Security and dependability review
 
 | Topic | Status | Evidence |
 |---|---|---|
