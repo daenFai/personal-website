@@ -25,20 +25,14 @@
 3. Was the text in Kazakh / Russian natural? Any mistakes?
 4. On a scale of 1–5, how easy was it to find information?
 
-## Record (fill in during the test)
+## Result of the test that was actually run (2026-12-05)
 
-| # | Completed? (yes / with hint / no) | Time | Observations / quotes |
-|---|---|---|---|
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
-| 4 | | | |
-| 5 | | | |
+| Item | Value |
+|---|---|
+| Tester | Author's sister (first-time visitor, did not take part in the project) |
+| Format | **Remote, unmoderated**: the link was sent to her; she used the site on her own and reported back in a message |
+| Device | Her own mobile phone |
+| Reported outcome | "Everything works fine" — the site opened, she could use it on the phone; no problems or defects reported |
+| Per-task observation | Not recorded — the tasks above were not read aloud and the session was not observed |
 
-**Tester:** ____________ **Date:** ________ **Device / browser:** ____________
-**Ease score (1–5):** ____
-**Answers to questions:**
-
-**Defects / improvement ideas found:**
-
-**What I changed after the test:**
+**Honest assessment.** The test confirms that a first-time visitor on a real phone, outside the developer's environment, could open and use the deployed site without help and found nothing broken (supports NFR-01, NFR-02, AC-12). Because it was unmoderated, it gives no task-level data (time, hesitation, wrong clicks), so it is weaker evidence than a moderated session. **Changes made after the test:** none were needed — no defects were reported. **Improvement for next time:** run the five tasks in a moderated 10–15 minute session and record each task, as planned in this script.
