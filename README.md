@@ -27,5 +27,9 @@ Open http://localhost:8000/
 - `AGENTS.md` — instructions for AI agents
 - `ai-evidence/` — AI prompts and responses
 
+## Release
+- `v1.0` — submitted version (TSIS #01, December 2026). Deployed files = repository files listed in `docs/08_deployment.md`; `config.php` exists only on the server.
+- Tests: `python tests/e2e_test.py https://aibyn.infinityfree.io` → 17/17 on the live site.
+
 ## Licence
-Code: MIT. Personal texts and images: © 2026 Aibyn, all rights reserved. Icons: Simple Icons (CC0).
+See `LICENSE`: code under MIT; personal texts and screenshots © 2026 Aibyn Kabdygali, all rights reserved; icons from Simple Icons (CC0).
